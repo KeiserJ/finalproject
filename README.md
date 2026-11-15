@@ -1,9 +1,14 @@
-# bst260project-template
+# finalproject
 
-Instructions and template for projects for 2026 HSPH BST260
+**Author: Haochuan Jiang**
 
-Your project will be a working GitHub pages site that presents your interpretation
-of features of public health datasets.
+Final project for Harvard BST260, Fall 2026. This repository provides the
+datasets and documentation framework for reproducible public health analyses.
+Research questions and analysis reports will be developed in the project
+vignettes.
+
+Based on Vincent Carey's
+[BST260 project template](https://github.com/vjcitn/bst260project-template).
 
 Please see [instructions](https://vjcitn.github.io/bst260project-template/articles/instructions.html) to set up the infrastructure for your project and to learn about available datasets
 
