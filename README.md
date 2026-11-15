@@ -2,6 +2,8 @@
 
 **Author: Haochuan Jiang**
 
+Project website: [keiserj.github.io/finalproject](https://keiserj.github.io/finalproject/)
+
 Final project for Harvard BST260, Fall 2026. This repository provides the
 datasets and documentation framework for reproducible public health analyses.
 Research questions and analysis reports will be developed in the project
