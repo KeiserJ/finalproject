@@ -7,8 +7,11 @@ Project website:
 
 Final project for Harvard BST260, Fall 2026. This repository provides
 the datasets and documentation framework for reproducible public health
-analyses. Research questions and analysis reports will be developed in
-the project vignettes.
+analyses.
+
+[Project proposal: Do states with similar homicide rates have similar
+firearm mortality
+rates?](https://keiserj.github.io/finalproject/articles/proposal.html)
 
 Based on Vincent Carey’s [BST260 project
 template](https://github.com/vjcitn/bst260project-template).
