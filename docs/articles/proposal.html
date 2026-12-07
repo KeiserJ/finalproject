@@ -70,7 +70,8 @@
 
 
     <p><strong>To the BST260 Teaching Team, Fall 2026</strong></p>
-<p>In 2024, Massachusetts and Utah recorded almost the same homicide rate (2.2 and 2.3 deaths per 100,000 residents), yet their firearm mortality rates were 3.8 and 13.3 per 100,000. Firearm homicides count toward both rates. Homicides involving other methods count toward the first, and firearm suicides count toward the second. How far apart are firearm mortality rates among U.S. states with similar homicide rates in the same year?</p>
+<p>In 2024, Massachusetts and Utah recorded almost the same homicide rate (2.2 and 2.3 deaths per 100,000 residents), yet their firearm mortality rates were 3.8 and 13.3 per 100,000. Firearm homicides count toward both rates. Homicides involving other methods count toward the first, and firearm suicides count toward the second.</p>
+<p>Firearm mortality rose nationally in 2015–2017, but the size of the increase varied across states <span class="citation" data-cites="Goldstick2019">(<a href="#ref-Goldstick2019" role="doc-biblioref">Goldstick et al. 2019</a>)</span>. Geography also matters for the mix of deaths. The most rural U.S. counties had lower firearm homicide rates and higher firearm suicide rates than the most urban counties <span class="citation" data-cites="Reeping2023">(<a href="#ref-Reeping2023" role="doc-biblioref">Reeping et al. 2023</a>)</span>. Given those differences, how far apart are firearm mortality rates among U.S. states with similar homicide rates in the same year?</p>
 <section class="level2"><h2 id="data-and-study-population">Data and study population<a class="anchor" aria-label="anchor" href="#data-and-study-population"></a>
 </h2>
 <p>I will use the National Center for Health Statistics data on <a href="https://www.cdc.gov/nchs/state-stats/deaths/homicide.html" class="external-link">homicide mortality</a> and <a href="https://www.cdc.gov/nchs/state-stats/deaths/firearms.html" class="external-link">firearm mortality</a>, distributed with the course package as <code>cdcmurd</code> and <code>cdcfiremort</code>. Each observation represents one of the 50 states in one calendar year. I will use 2014–2024, the consecutive years available in both files. The predictor is the homicide rate and the outcome is the firearm mortality rate. Both are continuous, age-adjusted rates per 100,000 residents.</p>
@@ -80,6 +81,16 @@
 <p><strong>Vignette 1. How much do homicide rates vary across states?</strong> I will use <code>cdcmurd</code> to plot the median and interquartile range across states each year. For each year, I will identify all pairs of states whose reported homicide rates differ by at most 0.5 deaths per 100,000. I will report how many pairs qualify and which states have no close comparison. This matters especially for states at the extremes of the distribution.</p>
 <p><strong>Vignette 2. How far apart are firearm mortality rates within those pairs?</strong> I will join the two files by state and year. For each qualifying pair, I will calculate the absolute difference in firearm mortality and summarize these gaps by their median and interquartile range each year. As a benchmark, I will also calculate the median gap across all pairs with complete data in that year. The benchmark gives a typical gap for two states selected without regard to homicide rate. I will plot both medians over time and repeat the calculation with a wider homicide-rate margin of 1.0 per 100,000.</p>
 <p>Calendar year and region are the two factors I will account for by design. Same-year comparisons hold the national time period constant. Because states in the same region may share patterns of urbanization and firearm ownership that relate to both rates, I will repeat both calculations using only pairs from the same U.S. Census region. Each pair counts once in an annual summary, so states with many close comparisons contribute more often. The gaps describe these pairs. Determining how much of a gap is attributable to firearm suicide would require deaths classified jointly by intent and method.</p>
+</section><section class="level2"><h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-Goldstick2019" class="csl-entry" role="listitem">
+Goldstick, Jason E., April Zeoli, Christina Mair, and Rebecca M. Cunningham. 2019. <span>“<span>US</span> Firearm-Related Mortality: National, State, and Population Trends, 1999–2017.”</span> <em>Health Affairs</em> 38 (10): 1646–52. <a href="https://doi.org/10.1377/hlthaff.2019.00258" class="external-link">https://doi.org/10.1377/hlthaff.2019.00258</a>.
+</div>
+<div id="ref-Reeping2023" class="csl-entry" role="listitem">
+Reeping, Paul M., Allison Mak, Charles C. Branas, Ariana N. Gobaud, and Michael L. Nance. 2023. <span>“Firearm Death Rates in Rural Vs Urban <span>US</span> Counties.”</span> <em>JAMA Surgery</em> 158 (7): 771–72. <a href="https://doi.org/10.1001/jamasurg.2023.0265" class="external-link">https://doi.org/10.1001/jamasurg.2023.0265</a>.
+</div>
+</div>
 </section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);

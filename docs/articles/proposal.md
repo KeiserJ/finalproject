@@ -6,9 +6,16 @@ In 2024, Massachusetts and Utah recorded almost the same homicide rate
 (2.2 and 2.3 deaths per 100,000 residents), yet their firearm mortality
 rates were 3.8 and 13.3 per 100,000. Firearm homicides count toward both
 rates. Homicides involving other methods count toward the first, and
-firearm suicides count toward the second. How far apart are firearm
-mortality rates among U.S. states with similar homicide rates in the
-same year?
+firearm suicides count toward the second.
+
+Firearm mortality rose nationally in 2015–2017, but the size of the
+increase varied across states ([Goldstick et al.
+2019](#ref-Goldstick2019)). Geography also matters for the mix of
+deaths. The most rural U.S. counties had lower firearm homicide rates
+and higher firearm suicide rates than the most urban counties ([Reeping
+et al. 2023](#ref-Reeping2023)). Given those differences, how far apart
+are firearm mortality rates among U.S. states with similar homicide
+rates in the same year?
 
 ## Data and study population
 
@@ -56,3 +63,15 @@ pair counts once in an annual summary, so states with many close
 comparisons contribute more often. The gaps describe these pairs.
 Determining how much of a gap is attributable to firearm suicide would
 require deaths classified jointly by intent and method.
+
+## References
+
+Goldstick, Jason E., April Zeoli, Christina Mair, and Rebecca M.
+Cunningham. 2019. “US Firearm-Related Mortality: National, State, and
+Population Trends, 1999–2017.” *Health Affairs* 38 (10): 1646–52.
+<https://doi.org/10.1377/hlthaff.2019.00258>.
+
+Reeping, Paul M., Allison Mak, Charles C. Branas, Ariana N. Gobaud, and
+Michael L. Nance. 2023. “Firearm Death Rates in Rural Vs Urban US
+Counties.” *JAMA Surgery* 158 (7): 771–72.
+<https://doi.org/10.1001/jamasurg.2023.0265>.
