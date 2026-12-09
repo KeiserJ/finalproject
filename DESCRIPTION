@@ -1,15 +1,14 @@
 Package: finalproject
-Title: Public Health Data Analyses for the BST260 Final Project
+Title: Homicide and Firearm Mortality Across US States
 Version: 0.0.2
 Authors@R:
     person(given = "Haochuan",
            family = "Jiang",
            role = c("aut", "cre"),
            email = "keiser.jiang@gmail.com")
-Description: Provides a framework for reproducible public health analyses
-    for the BST260 final project. Includes example datasets and Quarto
-    documents from the course template. Supports documentation of data
-    provenance, analysis methods, findings, and limitations.
+Description: Compares age-adjusted firearm mortality rates among US states
+    with similar homicide rates from 2014 through 2024 using two state-level
+    mortality datasets from the National Center for Health Statistics.
 Depends: R (>= 4.5.0)
 Suggests: knitr, testthat, rmarkdown, pkgdown, quarto
 License: Artistic-2.0

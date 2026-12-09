@@ -3,18 +3,18 @@
 \docType{data}
 \name{cdcmurd}
 \alias{cdcmurd}
-\title{data from CDC on homicide rates by state by year}
+\title{Homicide mortality by state and year}
 \format{
-data.frame
+A data frame with the year, state abbreviation, death rate, death count, and state information URL.
+}
+\source{
+\url{https://www.cdc.gov/nchs/state-stats/deaths/homicide.html}
 }
 \usage{
 data(cdcmurd)
 }
 \description{
-data from CDC on homicide rates by state by year
-}
-\note{
-This data frame describes murder rates over time in the 50 states and D.C.
-The dataset is available at \url{https://www.cdc.gov/nchs/state-stats/deaths/homicide.html}.
+Counts and age-adjusted rates for homicides by any method in the 50 states
+and the District of Columbia. Rates are deaths per 100,000 residents.
 }
 \keyword{datasets}

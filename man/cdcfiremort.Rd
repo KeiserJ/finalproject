@@ -3,18 +3,18 @@
 \docType{data}
 \name{cdcfiremort}
 \alias{cdcfiremort}
-\title{data from CDC on rates of mortality by firearm by state by year}
+\title{Firearm mortality by state and year}
 \format{
-data.frame
+A data frame with the year, state name, death rate, death count, and state information URL.
+}
+\source{
+\url{https://www.cdc.gov/nchs/state-stats/deaths/firearms.html}
 }
 \usage{
 data(cdcfiremort)
 }
 \description{
-data from CDC on rates of mortality by firearm by state by year
-}
-\note{
-This data frame describes murder rates over time in the 50 states and D.C.
-The dataset is available at \url{https://www.cdc.gov/nchs/state-stats/deaths/firearms.html}
+Counts and age-adjusted rates for firearm deaths across intents in the 50
+states and the District of Columbia. Rates are deaths per 100,000 residents.
 }
 \keyword{datasets}

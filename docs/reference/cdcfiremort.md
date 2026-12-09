@@ -1,6 +1,8 @@
-# data from CDC on rates of mortality by firearm by state by year
+# Firearm mortality by state and year
 
-data from CDC on rates of mortality by firearm by state by year
+Counts and age-adjusted rates for firearm deaths across intents in the
+50 states and the District of Columbia. Rates are deaths per 100,000
+residents.
 
 ## Usage
 
@@ -10,10 +12,9 @@ data(cdcfiremort)
 
 ## Format
 
-data.frame
+A data frame with the year, state name, death rate, death count, and
+state information URL.
 
-## Note
+## Source
 
-This data frame describes murder rates over time in the 50 states and
-D.C. The dataset is available at
 <https://www.cdc.gov/nchs/state-stats/deaths/firearms.html>
