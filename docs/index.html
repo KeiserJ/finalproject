@@ -10,7 +10,8 @@
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Homicide and Firearm Mortality Across US States">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><link href="extra.css" rel="stylesheet">
+<meta property="og:title" content="Homicide and Firearm Mortality Across US States">
 <meta name="description" content="Compares age-adjusted firearm mortality rates among US states with similar homicide rates from 2014 through 2024 using two state-level mortality datasets from the National Center for Health Statistics.">
 <meta property="og:description" content="Compares age-adjusted firearm mortality rates among US states with similar homicide rates from 2014 through 2024 using two state-level mortality datasets from the National Center for Health Statistics.">
 </head>
@@ -31,13 +32,10 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="articles/homicide-matches.html">1. Homicide rates</a></li>
+<li class="nav-item"><a class="nav-link" href="articles/firearm-gaps.html">2. Firearm gaps</a></li>
+<li class="nav-item"><a class="nav-link" href="articles/proposal.html">Proposal</a></li>
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
-<li class="nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/proposal.html">Do states with similar homicide rates have similar firearm mortality rates?</a></li>
-  </ul>
-</li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -61,9 +59,20 @@
 <p>In 2024, Massachusetts and Utah had nearly identical homicide rates (2.2 and 2.3 deaths per 100,000 residents), yet their firearm mortality rates differed by 9.5 deaths per 100,000 (3.8 and 13.3). I studied how common gaps of this kind were across the 50 U.S. states from 2014 through 2024. Firearm homicides contribute to both rates, while firearm suicides also contribute to firearm mortality.</p>
 </div>
 <div class="section level2">
+<h2 id="analyses">Analyses<a class="anchor" aria-label="anchor" href="#analyses"></a>
+</h2>
+<p>The <a href="https://keiserj.github.io/finalproject/articles/homicide-matches.html#state-map">interactive map</a> shows which states met the matching criterion in each year. Select a state, then follow a matched pair to compare firearm mortality.</p>
+<ol style="list-style-type: decimal">
+<li>
+<a href="https://keiserj.github.io/finalproject/articles/homicide-matches.html">Which states have similar homicide rates?</a> Among pairs whose homicide rates were within 0.5 per 100,000, only 45% still met that criterion a year later when both rates were available.</li>
+<li>
+<a href="https://keiserj.github.io/finalproject/articles/firearm-gaps.html">How far apart are firearm death rates?</a> In 2024, 22 pairs had the same 0.1 homicide rate difference as Massachusetts and Utah. Their firearm mortality gaps ranged from 0 to 9.5 per 100,000.</li>
+</ol>
+</div>
+<div class="section level2">
 <h2 id="findings">Findings<a class="anchor" aria-label="anchor" href="#findings"></a>
 </h2>
-<p>In <strong>all 11 years</strong>, the median absolute difference in firearm mortality was smaller among pairs of states with similar homicide rates than among all available state pairs. Even among the similar pairs, the annual median gap ranged from <strong>3.10 to 4.60 deaths per 100,000</strong>.</p>
+<p>Using the 0.5 cutoff, the median absolute difference in firearm mortality was smaller among matched pairs than among all pairs in each of the 11 years. The matched median ranged from 3.10 to 4.60 deaths per 100,000.</p>
 <table class="table">
 <colgroup>
 <col width="27%">
@@ -88,48 +97,22 @@
 </tr>
 </tbody>
 </table>
-<p>Among those 122 pairs, the middle half of the gaps ranged from 1.3 to 6.9 deaths per 100,000. The Massachusetts–Utah gap of 9.5 was therefore larger than the gap for at least three quarters of comparable pairs that year.</p>
+<p>Among those 122 pairs, the middle half of the gaps ranged from 1.3 to 6.9 deaths per 100,000. Just <strong>9 of 122 pairs</strong> had a gap at least as large as the 9.5 separating Massachusetts and Utah. Of the 396 distinct pairs that qualified at least once, Massachusetts and Utah were the only pair to qualify every year.</p>
 </div>
 <div class="section level2">
 <h2 id="data-and-comparison">Data and comparison<a class="anchor" aria-label="anchor" href="#data-and-comparison"></a>
 </h2>
 <p>I used CDC age-adjusted rates for <a href="https://www.cdc.gov/nchs/state-stats/deaths/homicide.html" class="external-link">homicide mortality</a> and <a href="https://www.cdc.gov/nchs/state-stats/deaths/firearms.html" class="external-link">firearm mortality</a>. Both rates were available for 525 of 550 state-years. Within each year, I compared each distinct pair of states once and took the absolute difference between their firearm mortality rates. A state can contribute to several pairs, so the summaries describe pairs of states. These aggregate data do not identify how much of a gap comes from firearm suicide or other causes.</p>
+<p>The conclusion held when I widened the margin to 1.0, compared pairs within Census regions, or limited the benchmark to states with a match. Excluding four records with a zero homicide rate and a positive death count left the matched pairs unchanged.</p>
 <p><a href="https://keiserj.github.io/finalproject/articles/proposal.html">Read the project proposal</a> · <a href="https://github.com/KeiserJ/finalproject/blob/main/analysis/state_pairs.R" class="external-link">Reproduce the annual comparisons in R</a></p>
 </div>
+<div class="section level2">
+<h2 id="ai-tools">AI tools<a class="anchor" aria-label="anchor" href="#ai-tools"></a>
+</h2>
+<p>My use of OpenAI Codex included debugging R code and checking grammar.</p>
 </div>
-  </main><aside class="col-md-3"><div class="links">
-<h2 data-toc-skip>Links</h2>
-<ul class="list-unstyled">
-<li><a href="https://github.com/KeiserJ/finalproject/" class="external-link">Browse source code</a></li>
-<li><a href="https://github.com/KeiserJ/finalproject/issues" class="external-link">Report a bug</a></li>
-</ul>
 </div>
-
-<div class="license">
-<h2 data-toc-skip>License</h2>
-<ul class="list-unstyled">
-<li><a href="https://www.r-project.org/Licenses/Artistic-2.0" class="external-link">Artistic-2.0</a></li>
-</ul>
-</div>
-
-
-<div class="citation">
-<h2 data-toc-skip>Citation</h2>
-<ul class="list-unstyled">
-<li><a href="authors.html#citation">Citing finalproject</a></li>
-</ul>
-</div>
-
-<div class="developers">
-<h2 data-toc-skip>Developers</h2>
-<ul class="list-unstyled">
-<li>Haochuan Jiang <br><small class="roles"> Author, maintainer </small>   </li>
-</ul>
-</div>
-
-
-
-  </aside>
+  </main><aside class="col-md-3"></aside>
 </div>
 
 

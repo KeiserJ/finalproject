@@ -1,0 +1,7 @@
+^docs$
+^_pkgdown\.yml$
+^pkgdown$
+^analysis$
+^vignettes/\.quarto$
+^vignettes/.*_files$
+^vignettes/.*\.html$

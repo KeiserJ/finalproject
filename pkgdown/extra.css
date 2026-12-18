@@ -1,0 +1,32 @@
+/* A light, print-oriented theme for the pkgdown articles. */
+:root { --study-ink:#192E48; --study-link:#295880; --study-rule:#D9E0E7; }
+body { --bs-link-color:#295880; --bs-link-color-rgb:41,88,128; --bs-link-hover-color:#882F46; --bs-link-hover-color-rgb:136,47,70; --bs-code-color:#354F70; color:#243349; font-family:"Segoe UI",system-ui,sans-serif; line-height:1.65; }
+nav.navbar { background:#fff!important; border-bottom:1px solid var(--study-rule); }
+.navbar .navbar-brand, main :is(h1, h2, h3, h4, h5, h6) { color:var(--study-ink); font-family:var(--bs-body-font-family); }
+.navbar .nav-link { color:#394C62; font-weight:500; }
+.navbar a:hover, .navbar .nav-link.active { color:var(--study-link); }
+#main a:not(.anchor) { color:var(--study-link); text-decoration-thickness:1px; text-underline-offset:3px; }
+#main a:not(.anchor):hover { color:#882F46; }
+.template-home main table th { background:#F2F5F8; color:#192E48; border-block:1px solid #A4B2C3; }
+/* Keep the existing type on the proposal and reference pages only. */
+.container:not(.template-home) main:not(:has(.study-explorer)) :is(h1, h2, h3) { font-family:Georgia,"Times New Roman",serif; font-weight:normal; letter-spacing:-.025em; text-wrap:balance; }
+.template-quarto main:not(:has(.study-explorer)) h1 { font-size:clamp(2rem,3.5vw,2.8rem); line-height:1.14; }
+#main .page-header { border-bottom:1px solid var(--study-rule); padding-bottom:1.05rem; margin-bottom:1.25rem; }
+.template-quarto .page-header p { color:#4B5C70; display:inline; font-size:.94rem; }
+.template-quarto .page-header p + p:before { content:"  ·  "; white-space:pre; }
+.template-quarto .page-header small { float:right; font-size:.82rem; }
+.template-quarto .page-header small code { font-size:inherit; }
+.template-quarto main h2 { margin:2.3rem 0 .85rem; }
+.template-quarto main:not(:has(.study-explorer)) h2 { font-size:1.85rem; }
+.template-quarto main p { max-width:76ch; }
+.template-quarto aside { font-size:.94rem; }
+.template-quarto aside h2 { font-size:1em; }
+.template-quarto .nav-link { line-height:1.4; }
+.template-home h2 { margin-top:1.7rem; }
+.template-home #main { margin-inline:auto; max-width:52rem; }
+.template-home main li { margin-bottom:.6rem; }
+.template-home main table { display:block; overflow-x:auto; }
+@media (max-width:991px) {
+  .template-quarto .page-header small { float:none; display:block; margin-top:.35rem; }
+}
+@media print { nav, aside, footer, .page-header small, .study-controls {display:none!important;} main {width:100%!important;} }

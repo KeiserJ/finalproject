@@ -1,5 +1,7 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://keiserj.github.io/finalproject/404.html</loc></url>
+<url><loc>https://keiserj.github.io/finalproject/articles/firearm-gaps.html</loc></url>
+<url><loc>https://keiserj.github.io/finalproject/articles/homicide-matches.html</loc></url>
 <url><loc>https://keiserj.github.io/finalproject/articles/index.html</loc></url>
 <url><loc>https://keiserj.github.io/finalproject/articles/proposal.html</loc></url>
 <url><loc>https://keiserj.github.io/finalproject/authors.html</loc></url>
@@ -7,6 +9,9 @@
 <url><loc>https://keiserj.github.io/finalproject/LICENSE-text.html</loc></url>
 <url><loc>https://keiserj.github.io/finalproject/reference/cdcfiremort.html</loc></url>
 <url><loc>https://keiserj.github.io/finalproject/reference/cdcmurd.html</loc></url>
+<url><loc>https://keiserj.github.io/finalproject/reference/gap_summary.html</loc></url>
 <url><loc>https://keiserj.github.io/finalproject/reference/index.html</loc></url>
+<url><loc>https://keiserj.github.io/finalproject/reference/mortality_rates.html</loc></url>
+<url><loc>https://keiserj.github.io/finalproject/reference/state_pairs.html</loc></url>
 </urlset>
 

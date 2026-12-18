@@ -1,4 +1,23 @@
 url: https://keiserj.github.io/finalproject/
 template:
   bootstrap: 5
+home:
+  sidebar: false
+navbar:
+  structure:
+    left: [homicide, firearm, proposal, reference]
+    right: [search, github]
+  components:
+    homicide:
+      text: "1. Homicide rates"
+      href: articles/homicide-matches.html
+    firearm:
+      text: "2. Firearm gaps"
+      href: articles/firearm-gaps.html
+    proposal:
+      text: Proposal
+      href: articles/proposal.html
+articles:
+- title: State mortality, 2014–2024
+  contents: [homicide-matches, firearm-gaps, proposal]
 

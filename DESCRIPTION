@@ -10,7 +10,8 @@ Description: Compares age-adjusted firearm mortality rates among US states
     with similar homicide rates from 2014 through 2024 using two state-level
     mortality datasets from the National Center for Health Statistics.
 Depends: R (>= 4.5.0)
-Suggests: knitr, testthat, rmarkdown, pkgdown, quarto
+Imports: datasets, stats, utils
+Suggests: ggplot2, jsonlite, knitr, rmarkdown, pkgdown, quarto
 License: Artistic-2.0
 VignetteBuilder: quarto
 Encoding: UTF-8

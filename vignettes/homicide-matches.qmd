@@ -1,0 +1,271 @@
+---
+title: "Matching U.S. states on homicide mortality, 2014–2024"
+author: "Haochuan Jiang"
+date: 2026-12-16
+bibliography: nchs.bib
+vignette: >
+  %\VignetteIndexEntry{Matching U.S. states on homicide mortality, 2014–2024}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+execute:
+  echo: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(finalproject)
+library(ggplot2)
+source("report.R")
+source("figures.R")
+source("atlas.R")
+data(cdcmurd, package = "finalproject")
+h <- mortality_rates(cdcmurd)
+pairs <- state_pairs(h)
+close <- subset(pairs, homicide_gap <= 0.5)
+available <- table(paste(pairs$a, pairs$b))
+frequency <- table(paste(close$a, close$b))
+full_states <- names(which(tapply(!is.na(h$homicide), h$state, all)))
+fixed <- subset(h, state %in% full_states)
+checked <- subset(h, !zero_count_conflict)
+med <- function(d) with(d, tapply(homicide, year, median, na.rm = TRUE))
+
+# A transition requires a record for each state at both ends of the interval.
+transitions <- function(p) {
+  later <- transform(p[c("year", "a", "b", "homicide_gap")], year = year - 1)
+  names(later)[4] <- "next_gap"
+  merge(subset(p, year < 2024), later, by = c("year", "a", "b"), all.x = TRUE)
+}
+next_year <- transitions(pairs)
+follow <- subset(next_year, homicide_gap <= 0.5)
+observed <- subset(follow, !is.na(next_gap))
+retained <- sum(observed$next_gap <= 0.5)
+tied <- subset(observed, homicide_gap == 0)
+near <- subset(next_year, homicide_gap > 0.5 & homicide_gap <= 1 & !is.na(next_gap))
+recheck <- subset(transitions(state_pairs(checked)), homicide_gap <= 0.5 & !is.na(next_gap))
+stopifnot(nrow(h) == 550, sum(is.na(h$homicide)) == 25, length(full_states) == 44,
+          length(frequency) == 396, sum(available == 11) == 946,
+          identical(names(frequency[frequency == 11]), "MA UT"),
+          nrow(follow) == 1109, nrow(observed) == 1089, retained == 490,
+          nrow(tied) == 105, sum(tied$next_gap <= .5) == 54,
+          nrow(near) == 919, sum(near$next_gap <= .5) == 261,
+          sum(h$zero_count_conflict) == 4, nrow(recheck) == 1072,
+          identical(as.list(close), as.list(subset(state_pairs(checked), homicide_gap <= .5))),
+          isTRUE(all.equal(as.numeric(med(fixed)[c("2021","2022")]), c(7.75,7.7))),
+          isTRUE(all.equal(as.numeric(med(checked)[c("2021","2022")]), c(7.2,7.2))))
+```
+
+```{r}
+report_styles()
+```
+
+In 2024, Massachusetts and Utah recorded 2.2 and 2.3 homicide deaths per 100,000 residents. These rates made Utah a natural comparison for Massachusetts in a [study of firearm mortality](firearm-gaps.html). Would I have chosen the same state ten years earlier?
+
+From 2014 through 2024, Massachusetts and Utah were the only pair whose rates stayed within 0.5 deaths per 100,000 of each other every year. I applied the same rule to [all 50 states](#state-map) to see which states had a close comparison and how often that comparison held up a year later.
+
+## Data and matching rule
+
+I used the [National Center for Health Statistics (NCHS) homicide data](https://www.cdc.gov/nchs/state-stats/deaths/homicide.html) supplied in the course package as `cdcmurd`. The rates include homicides by any method and are age-adjusted deaths per 100,000 residents. I restricted the [source file](https://raw.githubusercontent.com/vjcitn/2026vjc/main/Homicides_Mortality_by_State.csv) to the 50 states and the 11 consecutive years beginning in 2014. This excluded the District of Columbia and 2005, the only year before 2014 in the file. Rates were available for 525 of 550 state-years.
+
+Within each year I counted each distinct pair of states with reported rates once. A **match** meant an absolute difference of at most **0.5 deaths per 100,000**. I set this margin in the [proposal](proposal.html) and kept it fixed across years. The tables report rates to one decimal place, so I compared them in integer tenths. In 2024, 22 of 122 matches fell exactly on the boundary. The same half-point gap amounts to 25% of a rate of 2 and 5% of a rate of 10. This definition makes absolute differences comparable across years at the cost of allowing larger relative differences among low-rate states.
+
+## Interactive map of state matches {#state-map}
+
+```{r}
+#| label: matching-map
+explorer("map", h[c("year", "state", "homicide", "zero_count_conflict")],
+         close[c("year", "a", "b")])
+```
+
+::: {.map-source}
+*Note.* Rates are age-adjusted homicide deaths per 100,000 residents. The map uses [U.S. Census Bureau boundaries via U.S. Atlas](https://github.com/topojson/us-atlas) in the Albers USA projection. Alaska and Hawaii are shown as insets.
+:::
+
+## Variation across states
+
+The U.S. age-adjusted homicide rate rose from 6.0 in 2019 to 8.2 in 2021 [@Curtin2025]. For the matching analysis, the spread of state rates matters more than the national level. If every state's rate rose by the same amount, each pair would keep exactly the same gap.
+
+Figure 1 gives each state equal weight. From 2014 to 2021 the interquartile range widened from 3.35 to about 5.6 deaths per 100,000. Over the same interval the proportion of pairs that met the 0.5 criterion fell from 15.7% to 7.7%.
+
+```{r}
+#| label: state-distribution
+#| fig-width: 8.5
+#| fig-height: 4.8
+#| fig-dpi: 110
+#| fig-alt: "Annual state homicide rates with medians and quartiles. The median rises from 4.7 in 2014 to 7.2 in 2022, then falls to 5.6 in 2024. The upper tail reaches 23.7 in 2021."
+annual <- do.call(rbind, lapply(split(h, h$year), function(d) {
+  y <- d$year[1]
+  observed <- d$state[!is.na(d$homicide)]
+  q <- quantile(d$homicide, c(.25, .5, .75), na.rm = TRUE, names = FALSE)
+  matches <- close[close$year == y, ]
+  alone <- setdiff(observed, union(matches$a, matches$b))
+  data.frame(year = y, n = length(observed), q1 = q[1], mid = q[2], q3 = q[3],
+             pairs = choose(length(observed), 2), matches = nrow(matches),
+             alone = if (length(alone)) paste(alone, collapse = ", ") else "None")
+}))
+ggplot(annual, aes(year, mid)) +
+  geom_point(data = subset(h, !is.na(homicide)), aes(y = homicide),
+             position = position_jitter(width = .23, height = 0, seed = 260),
+             shape = 1, colour = "#8495A9", size = 1.65, alpha = .8) +
+  geom_linerange(aes(ymin = q1, ymax = q3), colour = blue, linewidth = 1.65) +
+  geom_line(colour = ink, linewidth = .78) +
+  geom_point(shape = 21, size = 3.35, fill = ink, stroke = .7, colour = "white") +
+  year_scale() + scale_y_continuous(breaks = seq(0, 25, 5)) +
+  labs(title = "Figure 1. Distribution of homicide mortality across US states, 2014–2024",
+       subtitle = "Age-adjusted homicide deaths per 100,000 residents",
+       caption = "Open circles represent state rates. Solid circles and vertical bars indicate the median and interquartile range.") +
+  study_theme()
+```
+
+::: {.study-caption}
+*Note.* Between 44 and 50 states contributed to each annual distribution. Horizontal offsets separate overlapping observations. The interquartile range describes variation across states.
+:::
+
+<details>
+<summary>Annual medians and quartiles, including the fixed set of 44 states</summary>
+
+```{r}
+report_table(data.frame(annual$year, annual$n, fmt(annual$q1), fmt(annual$mid),
+                        fmt(annual$q3), fmt(as.numeric(med(fixed)))),
+             c("Year", "States", "25th", "Median", "75th", "Median, fixed set"),
+             caption = "Age-adjusted homicide rates across states per 100,000 residents")
+```
+
+The quartiles use all reported rates for each year. The last column uses the same 44 states in every year.
+
+</details>
+
+In 2024, all 50 states had reported rates, giving 1,225 possible pairs. Of these, 122 matched. Connecticut, with a rate of 3.0, had nine matches. Louisiana and Mississippi had the two highest rates, 15.2 and 19.7, and neither had a match. Mississippi's closest comparison was Louisiana, still 4.5 deaths per 100,000 away.
+
+```{r}
+#| label: match-table
+report_table(data.frame(annual$year, annual$n, 50 - annual$n,
+                        format(annual$pairs, big.mark = ",", trim = TRUE),
+                        annual$matches, paste0(fmt(100 * annual$matches / annual$pairs, 1), "%"),
+                        annual$alone),
+             c("Year", "States", "Missing", "All pairs", "Matched", "Share", "No match"),
+             c("l", "r", "r", "r", "r", "r", "l"),
+             caption = "Table 1. State pairs meeting the homicide rate criterion, 2014–2024")
+```
+
+::: {.study-caption}
+*Note.* The denominator includes all pairs with two reported rates in the same year. The final column lists states with a reported rate but no match. A state can appear in more than one pair.
+:::
+
+## Persistence of matches
+
+For each year from 2014 to 2023, I checked which matched pairs still qualified the following year. This was an additional analysis prompted by the Massachusetts–Utah comparison. A pair that matched in three consecutive years contributed two transitions within that run.
+
+There were `r format(nrow(follow), big.mark = ",", trim = TRUE)` matched pair-years in this period. Twenty lacked a rate for one or both states the following year. Of the remaining 1,089 observations, **490 (45.0%)** still qualified. Even when the two reported rates were identical at the start, only 54 of 105 observations met the criterion again. Among pairs just outside the margin, with initial gaps of 0.6 to 1.0, 261 of 919 (28.4%) qualified the next year.
+
+<details>
+<summary>One-year follow-up by starting year</summary>
+
+```{r}
+#| label: retention
+by_start <- do.call(rbind, lapply(split(follow, follow$year), function(d) {
+  n <- sum(!is.na(d$next_gap))
+  kept <- sum(d$next_gap <= .5, na.rm = TRUE)
+  data.frame(start = d$year[1], initial = nrow(d), missing = nrow(d) - n,
+             available = n, kept = kept, pct = paste0(fmt(100 * kept / n, 1), "%"))
+}))
+report_table(by_start, c("Start", "Matched", "Missing next year", "Observed", "Still matched", "Share"),
+             caption = "One-year persistence of state matches, by initial year")
+```
+
+</details>
+
+Across the full period, 396 distinct pairs matched at least once. Of the 1,225 possible pairs, 946 had enough data to be assessed in all 11 years. Among Massachusetts' 13 comparison states, Utah and Idaho had the most persistent matches (Figure 2).
+
+```{r}
+#| label: massachusetts-history
+#| fig-width: 8.5
+#| fig-height: 5.65
+#| fig-dpi: 110
+#| fig-alt: "Homicide rate gaps from Massachusetts for its 13 comparison states. Utah matched in 11 years and Idaho matched in 10. The two highlighted gaps are Utah in 2023 at 0.5 and Idaho in 2019 at 0.6."
+massachusetts_history(h, close)
+```
+
+::: {.study-caption}
+*Note.* The sample includes all 13 states that matched Massachusetts at least once. Outlined cells identify the largest annual differences for Utah (2023) and Idaho (2019). NA indicates an unavailable rate. An asterisk denotes a recorded zero rate with a positive death count.
+:::
+
+Massachusetts and Utah had identical rates in 2014 and 2017. Their largest gap was 0.5 in 2023. Idaho missed the cutoff only in 2019, when its rate was 1.7 and Massachusetts recorded 2.3. Raising the cutoff by one tenth, the smallest increment in the source table, would have put Idaho alongside Utah in all 11 years.
+
+## Sensitivity to missing rates
+
+Six states accounted for all 25 missing rates. Vermont alone lacked nine years. [NCHS](https://www.cdc.gov/nchs/state-stats/deaths/homicide.html) cautions that small death counts can yield unstable rates. All 25 missing rates occurred with fewer than 20 deaths, although New Hampshire had a reported rate with 18 deaths in 2024. I therefore used the availability of the published rate to determine eligibility.
+
+<details>
+<summary>Missing rates and inconsistent zero values by state</summary>
+
+```{r}
+#| label: missing-rates
+exceptions <- subset(h, is.na(homicide) | zero_count_conflict)
+issue <- do.call(rbind, lapply(split(exceptions, exceptions$state), function(d) {
+  flags <- d$year[d$zero_count_conflict]
+  data.frame(state = state.name[match(d$state[1], state.abb)],
+             n = sum(is.na(d$homicide)),
+             missing = paste(d$year[is.na(d$homicide)], collapse = ", "),
+             zero = if (length(flags)) paste(flags, collapse = ", ") else "None")
+}))
+report_table(issue, c("State", "Missing", "Years with missing rates", "Flagged zeros"),
+             align = c("l", "r", "l", "l"), caption = "Missing homicide rates and zero rates with positive death counts, 2014–2024")
+```
+
+</details>
+
+To assess whether changes in coverage affected the trend in Figure 1, I repeated the annual summaries for the 44 states with rates every year. With all available states, the median rose from 7.05 in 2021 to 7.20 in 2022. With the same 44 states, it edged down from 7.75 to 7.70. I would therefore describe 2021–2022 as a period of high homicide mortality across states. The precise year of the peak depends on which states enter the calculation.
+
+Four records showed a rate of zero alongside a positive death count. I retained the recorded values in the main analysis and excluded them in a sensitivity analysis. Removing them left the set of matches unchanged. It eliminated 17 follow-up observations and raised the proportion still matched from 45.0% to `r fmt(100 * mean(recheck$next_gap <= .5), 1)`%.
+
+## Implications for the firearm comparison
+
+The Massachusetts–Utah comparison was unusually stable. In the full sample, more than half of the matches with follow-up data fell outside the margin a year later. For the [firearm analysis](firearm-gaps.html), I therefore formed a new set of pairs each year. Carrying a match forward would often have meant comparing states whose homicide rates had diverged.
+
+The choice of margin also affects which states contribute most often. In 2024, Connecticut contributed to nine firearm comparisons while Louisiana and Mississippi contributed to none. In the second analysis I restrict one benchmark to states with a match and then ask what changes when each of those states counts once.
+
+<details>
+<summary>Reproduce the matching and follow-up in R</summary>
+
+```{r}
+#| echo: true
+#| eval: false
+library(finalproject)
+data(cdcmurd)
+h <- mortality_rates(cdcmurd)
+pairs <- state_pairs(h)
+close <- subset(pairs, homicide_gap <= 0.5)
+table(close$year)
+head(sort(table(paste(close$a, close$b)), decreasing = TRUE))
+
+# Hold the set of states constant across calendar years.
+full_states <- names(which(tapply(!is.na(h$homicide), h$state, all)))
+med <- function(d) with(d, tapply(homicide, year, median, na.rm = TRUE))
+cbind(available = med(h), fixed = med(subset(h, state %in% full_states)))
+```
+
+```{r}
+#| echo: true
+transitions <- function(p) {
+  later <- transform(p[c("year", "a", "b", "homicide_gap")], year = year - 1)
+  names(later)[4] <- "next_gap"
+  merge(subset(p, year < 2024), later, by = c("year", "a", "b"), all.x = TRUE)
+}
+retention <- function(p) {
+  d <- subset(transitions(p), homicide_gap <= .5 & !is.na(next_gap))
+  c(observed = nrow(d), retained = sum(d$next_gap <= .5),
+    percent = round(100 * mean(d$next_gap <= .5), 1))
+}
+rbind(as_recorded = retention(pairs),
+      checked = retention(state_pairs(subset(h, !zero_count_conflict))))
+```
+
+</details>
+
+[Next article — Firearm mortality among states with similar homicide rates](firearm-gaps.html)
+
+## References
+
+::: {#refs}
+:::
